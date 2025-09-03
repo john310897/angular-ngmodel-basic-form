@@ -1,0 +1,28 @@
+<div>
+  <table>
+    <tr>
+      <td>First Name:</td>
+      <td><input type="text" [(ngModel)]="firstName" name="firstName" /></td>
+    </tr>
+    <tr>
+      <td>Last Name:</td>
+      <td><input type="text" [(ngModel)]="lastName" name="lastName" /></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Address:</td>
+      <td>
+        <div *ngFor="let item of addressField; let i = index">
+          <input type="text" name="address" [(ngModel)]="address[i]" />
+          <button
+            *ngIf="i === addressField?.length - 1"
+            (click)="handleOnCLick()"
+          >
+            +
+          </button>
+        </div>
+      </td>
+    </tr>
+  </table>
+  <button (click)="submitForm()">submit</button>
+</div>
